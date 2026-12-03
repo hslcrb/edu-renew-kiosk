@@ -148,11 +148,19 @@
     render();
     announce('새로운 여정을 시작합니다. 이전 선택을 모두 지웠습니다.');
   }
-  function checkSelection() {
-    if (!destination() || !model.validDate(session.date, model.koreaClock().date)) {
-      session = model.updateSelection(session, { date: model.koreaClock().date });
+  function checkSelection(requireFutureTrain = false) {
+    const clock = model.koreaClock();
+    if (!destination() || !model.validDate(session.date, clock.date)) {
+      session = model.updateSelection(session, { date: clock.date });
       go('configure');
       showDialog('일정을 다시 확인해 주세요', '<p>한국 날짜가 바뀌었거나 선택한 날짜가 유효하지 않습니다. 여행 날짜를 다시 선택해 주세요.</p>');
+      return false;
+    }
+    if (requireFutureTrain && !model.hasFutureDeparture(session.train, session.date, clock)) {
+      session.train = null;
+      session.trains = model.buildTrains(session.destination, session.date, clock);
+      go(session.trains.length ? 'options' : 'empty');
+      showDialog('열차를 다시 선택해 주세요', '<p>선택한 열차의 출발 시간이 지났습니다. 현재 시각으로 예시 시간표를 다시 조회했어요. 다른 열차를 선택해 주세요.</p>');
       return false;
     }
     return true;
@@ -177,7 +185,7 @@
     }, 850);
   }
   function pay() {
-    if (!['review', 'payment_failed'].includes(session.stage) || !session.train || !checkSelection()) return;
+    if (!['review', 'payment_failed'].includes(session.stage) || !session.train || !checkSelection(true)) return;
     session.paymentAttempts += 1;
     go('payment_pending');
     later(() => {
@@ -220,7 +228,7 @@
     if (primary.disabled || pending()) return;
     switch (session.stage) {
       case 'configure': loadTrains(); break;
-      case 'options': if (session.train && checkSelection()) go('review'); break;
+      case 'options': if (session.train && checkSelection(true)) go('review'); break;
       case 'review': case 'payment_failed': pay(); break;
       case 'empty': go('configure'); break;
       case 'payment_unknown':

@@ -49,7 +49,12 @@
     });
   }
   function totalFare(session) { return session.train ? session.train.fare * session.passengers : 0; }
-  const api = Object.freeze({ destinations, koreaClock, addDays, validDate, createSession, updateSelection, buildTrains, totalFare });
+  function hasFutureDeparture(train, date, clock) {
+    if (!train || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(train.depart) || !validDate(date, clock.date)) return false;
+    const [hours, minutes] = train.depart.split(':').map(Number);
+    return date > clock.date || hours * 60 + minutes > clock.minutes;
+  }
+  const api = Object.freeze({ destinations, koreaClock, addDays, validDate, createSession, updateSelection, buildTrains, totalFare, hasFutureDeparture });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KioskModel = api;
 })(typeof window !== 'undefined' ? window : {});
