@@ -27,3 +27,7 @@ site/harugyeol/stage-1.html, stage-2.html은 React CDN으로 실행되는 HTML. 
 
 ## 캡처 육안 검수 후 보완
 2단계 체중 카드의 .metric button 전역 너비 규칙이 +/- 및 삭제 버튼에도 적용되어 입력 영역이 좁아지고 기록 문자열이 수직으로 줄바꿈되는 현상을 PNG에서 발견했다. 직계 버튼만 100% 너비로 하고 내부 숫자 입력/삭제/칩 컨트롤은 독립 너비를 부여한다. 홈 요약에 최근 체중을 추가해 스크롤 없이 확인할 수 있도록 보강. 수정 후 동일 Cloudflare Pages 배포와 캡처 교체를 수행한다.
+
+## 최종 수정본 배포·재캡처
+- 최종 화면 코드 커밋 7db76521edd20ea8f901c6a4dbc4456e86c02e795d7ffbac2f9c673aefe1c611, Cloudflare deployment ID 392bc365-c2e7-4b10-9a58-5814a96a9eee, deploy success. 고정 배포 https://392bc365.edu-renew-kiosk.pages.dev/harugyeol/stage-1.html 및 stage-2.html. 브랜치 별칭 동일.
+- 10개 화면을 동일 최종 배포에서 다시 렌더링했다. iframe별 data-screen/data-ready/data-demo, document.fonts.status, 390px viewport 가로 넘침 없음, 체중 입력 폭 100px 초과를 확인한 후 1950×1688 PNG에서 390×844 PNG 10개로 무손실 분리 및 PNG 압축 복원 확인. 기존 사진을 최종 버전으로 교체했다. Next.js 별도 npm 빌드 성공은 확인하지 못했다.
