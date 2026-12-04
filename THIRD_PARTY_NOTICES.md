@@ -28,3 +28,7 @@
 ## 외부 문헌과 향후 추가 자료
 
 인용 문헌은 원출처에 권리가 있다. 외부 소프트웨어·아이콘·사진 등을 추가하면 파일 또는 패키지의 원래 라이선스와 고지를 보존하고 이 문서에 적용 경로를 추가한다.
+
+## GitHub 아이콘
+
+프로젝트 런처의 GitHub mark는 [Primer Octicons mark-github-16.svg](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg)를 사용한다. SVG 경로는 유지하고 표시색만 currentColor로 상속한다. MIT 원문 고지는 [github-mark.LICENSE.txt](site/assets/github-mark.LICENSE.txt)에 보존한다. GitHub 상표의 권리는 GitHub에 있으며 공식 제휴를 의미하지 않는다.
