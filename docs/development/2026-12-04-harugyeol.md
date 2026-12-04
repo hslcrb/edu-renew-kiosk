@@ -17,3 +17,10 @@ site/harugyeol/stage-1.html, stage-2.html은 React CDN으로 실행되는 HTML. 
 
 ## 15시 20분 후속 개선
 사용자 추가 지시: 1단계 4개 화면(식단, 운동, 체중, 기록), 2단계 6개 화면(오늘 대시보드, 식단 빠른 기록, 음식 직접 입력, 운동, 체중, 기록). 홈의 인라인 기록을 유지하면서 공통 헤더와 탭으로 화면을 구분한다. 각 화면은 screen 쿼리로 직접 열 수 있다. demo=1은 실제 로컬 기록과 격리된 교육용 예시이며 저장하지 않는다. GOV 폰트 CDN 경로를 공식 배포 계열의 v1.3.8 가변 서브셋으로 교정. 두 HTML의 JS 구문 검사 통과. Cloudflare Git 연동의 64자리 해시 fetch 오류(기존 코레일 때도 발생)를 확인하고 같은 Pages 프로젝트의 Direct Upload preview로 복구했다. Vercel 사용은 사용자 지시에 반하므로 폐기 대상으로 기록하며 추가 배포하지 않는다. HWPX는 사용자 직접 작성으로 범위 제외. 배포 후 390×844 브라우저 렌더링으로 10개 화면을 캡처해 docs/screens에 보존하고 검증 상태를 추가한다.
+
+## Cloudflare 배포 복구와 화면 증적
+- Native Git 연동의 clone_repo 실패 로그: fatal: couldn't find remote ref 704280df62b0c212f694f9633d6124cc40f598694f48dbda53e9b0ed14e106f0; SHA256 커밋을 가진 저장소의 기존 실패 패턴. 기존 코레일 배포도 Direct Upload로 복구된 사실 확인.
+- 같은 Pages 프로젝트, 기존 도메인 설정 및 main 보존. 이전 미리보기 ID 0177f51c-0a9b-42d7-a9c7-62060e201406에서 앱 DOM 렌더 확인. 후속 4+6 화면 배포 ID 44574798-6e92-422a-885d-1b49925a60fa, 최신 단계 deploy success.
+- 공개 URL: https://ax-harugyeol-two-stages.edu-renew-kiosk.pages.dev/harugyeol/stage-1.html 및 https://ax-harugyeol-two-stages.edu-renew-kiosk.pages.dev/harugyeol/stage-2.html. 고정 배포 URL: https://44574798.edu-renew-kiosk.pages.dev/harugyeol/stage-1.html 및 https://44574798.edu-renew-kiosk.pages.dev/harugyeol/stage-2.html. 기존 사용자 도메인 edu.kioskrenew.rhee.life의 production은 변경하지 않음. 통합 브랜치에서 후속 병합/production 배포 필요.
+- Cloudflare Browser Rendering 실제 URL 캡처 10장. 1단계 식단/운동/체중/기록, 2단계 오늘/식단/음식 직접 입력/운동/체중/기록. 390×844, DPR 1, demo=1. 2개 개별 PNG 및 8개 동시 렌더링/무손실 분할 PNG를 docs/screens에 보존. 캡처 지시와 실사용 흐름은 구별한다. 3초/1초 실측과 실제 폰트 face의 로딩 여부, Next.js 빌드 검증은 이 증적과 별개이며 미완료.
+- 2단계 제작 지시문은 최초 작성 당시 보존한 `docs/prompts/harugyeol-stage-2.txt` 원문을 유지한다. 이는 사용자 직접 입력 원문이나 별도 AI 호출 기록이 아니라 구현에 사용한 에이전트 자체 설계 지시문이다. 4/6화면 추가는 후속 요구사항으로 본 개발기에 구분 기록.
