@@ -15,7 +15,8 @@
 - [다음역, 수원](https://edu.kioskrenew.rhee.life/kiosk-01.html): 코레일 키오스크
 - [하루결](https://edu.kioskrenew.rhee.life/harugyeol/): 1단계 4화면 및 2단계 6화면의 식단·운동·체중 기록 앱
 - [공통 프로젝트 선택](https://edu.kioskrenew.rhee.life/): GitHub 폴더 기반 동적 런처
-- [하루결 캡처 10장](docs/screens/README.md), [하루결 개발기](docs/development/2026-12-04-harugyeol.md), [동적 런처 개발기](docs/development/2026-12-04-dynamic-project-launcher.md), [통합 개발기](docs/development/2026-12-04-integration.md)
+- [하루결 캡처 10장](docs/screens/README.md), [하루결 개발기](docs/development/2026-12-04-harugyeol.md), [동적 런처 개발기](docs/development/2026-12-04-dynamic-project-launcher.md), [통합 개발기](docs/development/2026-12-04-integration.md), [한글 URL 실험 개발기](docs/development/2026-12-04-korean-route.md)
+- 한글 별칭: [하루결](https://edu.kioskrenew.rhee.life/하루결) (정식 영문 주소로 자동 이동)
 
 ## 프로젝트 정보
 

@@ -47,3 +47,6 @@ Cloudflare Browser Rendering에서 고정 배포 https://392bc365.edu-renew-kios
 | 두 화면 Pretendard GOV Variable 우선 CSS 및 로딩된 GOV font face | 확인 |
 
 기록 3초 및 확인 1초는 사용자 대상 실측을 실시하지 않은 설계 목표이며 검사 결과로 시간을 보장하지 않는다. HWPX 직접 작성은 사용자 담당. Vercel 배포는 사용하지 않는다. 이번 결과는 Cloudflare Pages 정적 React HTML의 동작 확인이며 별도 Next.js npm build 성공을 뜻하지 않는다. 생산 도메인과 main 변경은 통합 담당자의 병합 결정까지 보류한다.
+
+## 통합 이후 운영 전환
+사용자 통합 승인 후 PR #1 및 #2를 병합했다. 실제 운영 도메인 https://edu.kioskrenew.rhee.life/harugyeol/ 에서 두 단계로 진입 가능하다. 기존 고정 preview의 10장 이미지 및 원래 소스 blob을 보존했다. 자세한 배포 및 주소 정규화 결과는 [통합 개발기](2026-12-04-integration.md)와 [한글 URL 개발기](2026-12-04-korean-route.md)를 참조한다.
