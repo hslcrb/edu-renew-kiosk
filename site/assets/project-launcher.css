@@ -3,7 +3,7 @@
 .launcher-page{background:var(--launcher-bg);color:var(--launcher-fg);border:0;min-height:100dvh;display:grid;place-items:center;font-family:"Pretendard GOV Variable","Pretendard GOV",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Malgun Gothic",sans-serif}
 .launcher{width:min(680px,100%);padding:64px 24px 48px}
 .launcher-context{color:var(--launcher-muted);font-size:13px;letter-spacing:.08em;font-weight:700;margin:0 0 12px}
-.launcher h1{font:750 clamp(42px,8vw,64px)/1.12 inherit;font-family:inherit;font-size:clamp(42px,8vw,64px);font-weight:750;line-height:1.12;letter-spacing:-.055em;margin:0 0 16px}
+.launcher h1{font-family:inherit;font-size:clamp(42px,8vw,64px);font-weight:750;line-height:1.12;letter-spacing:-.055em;margin:0 0 16px}
 .launcher-description{font-size:17px;line-height:1.65;color:var(--launcher-muted);margin:0 0 22px}
 .repository-pill,.project-pill,.stage-pill,.launcher .proposal-link{display:flex;align-items:center;gap:12px;min-height:48px;border:1px solid var(--launcher-line);border-radius:999px;background:var(--launcher-surface);color:var(--launcher-fg);text-decoration:none;padding:12px 18px;transition:background-color .18s ease,color .18s ease,border-color .18s ease;min-width:0;cursor:pointer}
 .repository-pill{display:inline-flex;font-size:14px;font-weight:650;gap:9px;padding:10px 16px}
