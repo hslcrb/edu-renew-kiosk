@@ -31,3 +31,19 @@ site/harugyeol/stage-1.html, stage-2.html은 React CDN으로 실행되는 HTML. 
 ## 최종 수정본 배포·재캡처
 - 최종 화면 코드 커밋 7db76521edd20ea8f901c6a4dbc4456e86c02e795d7ffbac2f9c673aefe1c611, Cloudflare deployment ID 392bc365-c2e7-4b10-9a58-5814a96a9eee, deploy success. 고정 배포 https://392bc365.edu-renew-kiosk.pages.dev/harugyeol/stage-1.html 및 stage-2.html. 브랜치 별칭 동일.
 - 10개 화면을 동일 최종 배포에서 다시 렌더링했다. iframe별 data-screen/data-ready/data-demo, document.fonts.status, 390px viewport 가로 넘침 없음, 체중 입력 폭 100px 초과를 확인한 후 1950×1688 PNG에서 390×844 PNG 10개로 무손실 분리 및 PNG 압축 복원 확인. 기존 사진을 최종 버전으로 교체했다. Next.js 별도 npm 빌드 성공은 확인하지 못했다.
+
+## 최종 실제 브라우저 동작 검증
+Cloudflare Browser Rendering에서 고정 배포 https://392bc365.edu-renew-kiosk.pages.dev/harugyeol/stage-2.html 의 동일 출처 iframe으로 1단계 및 2단계를 실제 실행했다. 두 viewport는 390×844이며 demo=1 격리 데이터를 사용했다.
+
+| 검사 | 결과 |
+| --- | --- |
+| 1단계 운동 탭 이동 및 기록 화면 4건 | 통과 |
+| 2단계 식단 바나나 빠른 기록, 실행 취소 | 통과 |
+| 2단계 체중 +0.1 kg (65.2→65.3), 저장 | 통과 |
+| 2단계 기록 화면 5건 | 통과 |
+| demo 데이터 localStorage 미기록 | 통과 |
+| 수정된 체중 숫자 입력 실제 너비 | 214 CSS px |
+| 두 화면 documentElement.scrollWidth | 각각 390 CSS px |
+| 두 화면 Pretendard GOV Variable 우선 CSS 및 로딩된 GOV font face | 확인 |
+
+기록 3초 및 확인 1초는 사용자 대상 실측을 실시하지 않은 설계 목표이며 검사 결과로 시간을 보장하지 않는다. HWPX 직접 작성은 사용자 담당. Vercel 배포는 사용하지 않는다. 이번 결과는 Cloudflare Pages 정적 React HTML의 동작 확인이며 별도 Next.js npm build 성공을 뜻하지 않는다. 생산 도메인과 main 변경은 통합 담당자의 병합 결정까지 보류한다.
