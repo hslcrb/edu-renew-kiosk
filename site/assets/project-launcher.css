@@ -44,3 +44,5 @@
 @media(max-width:400px){.launcher{padding:40px 16px 32px}.project-pill{padding:12px 14px;gap:10px}.project-end{gap:5px}.project-stages{padding-left:12px}.project-count{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.launcher *, .launcher *::before,.launcher *::after{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.project-group[open]>.project-pill{border-width:2px}.launcher a:focus-visible,.launcher summary:focus-visible{outline-color:Highlight}}
+
+.launcher .proposal-link[data-project-accent="harugyeol"]:hover,.launcher .proposal-link[data-project-accent="harugyeol"]:focus-visible{background:#05ad43;color:#000;border-color:#05ad43}

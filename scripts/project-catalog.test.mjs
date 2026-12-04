@@ -45,3 +45,11 @@ test("filters malformed paths and handles inherited object keys", () => {
   assert.deepEqual(catalogFromPaths(["site/../x.html","site/a\\b.html","site/a/\u0000.html"]),[]);
   assert.equal(catalogFromPaths(["site/constructor/index.html"])[0].title,"constructor");
 });
+
+test("canonical Harugyeol landing is not an extra stage and alias is excluded",()=>{
+  const projects=catalogFromPaths([...paths,"site/harugyeol/index.html","site/하루결/index.html"]);
+  assert.equal(projects.length,3);
+  const h=projects.find(p=>p.id==="harugyeol");
+  assert.equal(h.landingPath,"harugyeol/index.html");
+  assert.equal(h.stages.length,2);
+});

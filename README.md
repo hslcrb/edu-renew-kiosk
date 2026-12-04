@@ -10,6 +10,13 @@
 
 첫안은 현장 화면 자료 없이 만드는 **신규 설계 정적 프로토타입**입니다. 실제 수원역 기기를 복제하거나 코레일 운행·결제·발권 시스템에 연결한 서비스가 아닙니다.
 
+## AX 한봄 공통 프로젝트
+
+- [다음역, 수원](https://edu.kioskrenew.rhee.life/kiosk-01.html): 코레일 키오스크
+- [하루결](https://edu.kioskrenew.rhee.life/harugyeol/): 1단계 4화면 및 2단계 6화면의 식단·운동·체중 기록 앱
+- [공통 프로젝트 선택](https://edu.kioskrenew.rhee.life/): GitHub 폴더 기반 동적 런처
+- [하루결 캡처 10장](docs/screens/README.md), [하루결 개발기](docs/development/2026-12-04-harugyeol.md), [동적 런처 개발기](docs/development/2026-12-04-dynamic-project-launcher.md), [통합 개발기](docs/development/2026-12-04-integration.md)
+
 ## 프로젝트 정보
 
 | 항목 | 내용 |

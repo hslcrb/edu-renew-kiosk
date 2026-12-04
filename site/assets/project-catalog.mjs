@@ -12,6 +12,7 @@ const metadata = {
     "title": "하루결",
     "description": "식단·운동 기록 앱",
     "accent": "#05ad43",
+    "landingPath": "harugyeol/index.html",
     "labels": {
       "harugyeol/stage-1.html": "1단계 · 초기안",
       "harugyeol/stage-2.html": "2단계 · 디자인 개선안"
@@ -56,11 +57,12 @@ function catalogFromPaths(paths) {
     if(!/\.html?$/i.test(filename)||/^(?:404|500|error)\.html?$/i.test(filename)||parts.length===1&&/^index\.html?$/i.test(filename)) continue;
     const folder=parts.length>1;
     const id=folder?parts[0]:filename.replace(/\.html?$/i,"").replace(/[-_]\d+$/,"");
-    if(!id) continue;
+    if(!id || id.normalize("NFC")==="하루결") continue;
     const key=(folder?"folder:":"root:")+id;
     const info=Object.hasOwn(metadata,id)?metadata[id]:null;
     if(!groups.has(key)) groups.set(key,{key,id,title:info?.title||displayName(id),description:info?.description||"",accent:accentFor(id),sourcePath:folder?`site/${id}`:"site",isFolder:folder,stages:[]});
-    groups.get(key).stages.push({path,label:info&&Object.hasOwn(info.labels,path)?info.labels[path]:stageName(path)});
+    if (info?.landingPath===path) groups.get(key).landingPath=path;
+    else groups.get(key).stages.push({path,label:info&&Object.hasOwn(info.labels,path)?info.labels[path]:stageName(path)});
   }
   const collator=new Intl.Collator("ko",{numeric:true,sensitivity:"base"});
   return [...groups.values()].sort((a,b)=>(a.id==="kiosk"?-1:b.id==="kiosk"?1:collator.compare(a.title,b.title))).map(group=>{
