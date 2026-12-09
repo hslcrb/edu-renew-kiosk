@@ -5,7 +5,9 @@ export default class ProjectDocument extends Document {
   const props=await Document.getInitialProps(ctx);
   const route=ctx.query?.route;
   const key=Array.isArray(route)?route.join('/'):typeof route==='string'?route:'';
-  return {...props,bodyAttrs:catalog[key]?.bodyAttrs||{}};
+  const bodyAttrs={...(catalog[key]?.bodyAttrs||{})};
+  if('class' in bodyAttrs){bodyAttrs.className=bodyAttrs.class;delete bodyAttrs.class;}
+  return {...props,bodyAttrs};
  }
  render(){return <Html lang="ko"><Head><style>{'#__next{display:contents}'}</style></Head><body {...this.props.bodyAttrs}><Main/><NextScript/></body></Html>;}
 }
